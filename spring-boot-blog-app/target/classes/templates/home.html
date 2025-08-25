@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security ">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog::Home</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Spring Boot Blog Application</h1>
+        <hr>
+        <ul>
+            <li><a th:href="@{/posts/new}">Create new post</a></li>
+        </ul>
+        <div class="post-container">
+
+            <div class="post" th:each="post : ${posts}">
+                <h2> <a th:href="@{'/posts/'+ ${post.id}}"
+                      th:text="${post.title}"
+                >Title</a></h2>
+
+                <h5 th:text=" 'Written By '+ ${post.account.firstName}">Account first name</h5>
+                <h5 th:text=" 'Published On ' + ${post.createdAt}">Created At</h5>
+                <h5 th:text=" 'Last Updated On ' + ${post.updatedAt}">Updated At</h5>
+                <p th:text="${post.body}">body text</p>
+                <br/>
+            </div>
+        </div>
+        <hr>
+        <ul sec:authorize = "!isAuthenticated()">
+            <li><a th:href="@{/register}">Register</a></li>
+            <li><a th:href="@{/login}">login</a></li>
+        </ul>
+
+        <div sec:authorize="isAuthenticated()">
+            <form action = "#"
+                  th:action="@{/logout}"
+                  method="POST">
+                <div>
+                    <label>Hi, <span sec:authentication="name">Username</span></label>
+                </div>
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
